@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Seven-Day Desk-Break Plan: writes the plan to /output/entry.txt."""
+"""Seven-Day Desk-Break Plan: writes the plan to entry.txt.
+
+Output dir honours MAKEFUN_OUTPUT_DIR (fallback /output)."""
 
 import os
 
@@ -25,8 +27,9 @@ PLAN = (
 def main():
     # PLAN is 923 chars: inside the 1-1000 char gate, 7 days, one
     # routine each of 5 minutes or less, no equipment.
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(PLAN)
 
 
